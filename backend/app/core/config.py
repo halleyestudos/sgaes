@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = Field(default=480)
     default_rede_id: int = 1
     cors_origins: str = Field(default="http://localhost:5173,http://127.0.0.1:5173,http://localhost,http://127.0.0.1")
+
+    @model_validator(mode="after")
+    def _production_secret(self) -> "Settings":
+        # Produção não sobe com a chave padrão ou curta: tokens assinados com ela seriam forjáveis.
+        if self.app_env == "production" and (self.secret_key == "change-me-in-production" or len(self.secret_key) < 32):
+            raise ValueError("SECRET_KEY de produção precisa ser exclusiva e ter pelo menos 32 caracteres.")
+        return self
 
 
 @lru_cache

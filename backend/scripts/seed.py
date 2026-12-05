@@ -10,6 +10,8 @@ from app.db.session import engine
 
 async def seed() -> None:
     settings = get_settings()
+    if settings.app_env == "production":
+        raise SystemExit("Seed de demonstração bloqueado em produção: ele grava contas com senha conhecida.")
     async with engine.begin() as conn:
         await conn.execute(text("CREATE SCHEMA IF NOT EXISTS sga"))
         await conn.execute(text("SET search_path TO sga, public"))

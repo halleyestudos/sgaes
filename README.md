@@ -60,7 +60,7 @@ RUN_SEED=false
    - Service: `web`
    - Port: `80`
    - HTTPS / Let's Encrypt: ligado
-6. Mantenha `RUN_SEED=false` em todos os deploys de produção. Use contas individuais provisionadas para o ambiente.
+6. Mantenha `RUN_SEED=false` em todos os deploys de produção. Use contas individuais provisionadas para o ambiente. Para criar ou trocar a senha de uma conta: `docker exec -it <container-da-api> python scripts/criar_usuario.py` (a senha não aparece na tela). Troca de credenciais de produção: [docs/m1-rotacao-credenciais.md](docs/m1-rotacao-credenciais.md).
 
 O nginx do `web` encaminha `/api`, `/health` e `/docs` para o serviço `api`.
 

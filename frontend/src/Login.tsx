@@ -34,7 +34,6 @@ export default function Login({ onSuccess }: Props) {
         <label>Senha<input type="password" value={senha} onChange={(event) => setSenha(event.target.value)} autoComplete="current-password" /></label>
         <button className="primary" type="submit" disabled={busy || !email || senha.length < 6}>Entrar</button>
         <p className="feedback" role="status">{message}</p>
-        <p className="form-hint">Demo: gestor@sga.local / Gestor@123 · professor@sga.local / Professor@123 · secretaria@sga.local / Secretaria@123</p>
       </form>
     </div>
   );
