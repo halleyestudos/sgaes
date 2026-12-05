@@ -198,6 +198,8 @@ async def seed() -> None:
 
 
 async def main() -> None:
+    if get_settings().app_env == "production":
+        raise SystemExit("Seed de demonstração bloqueado em produção: ele recria contas com senha conhecida.")
     configure_logging()
     logger.info("seed_starting")
     await ensure_schema()
